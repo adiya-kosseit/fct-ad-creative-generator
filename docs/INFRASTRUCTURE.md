@@ -28,7 +28,7 @@ flowchart LR
   ddb[(DynamoDB<br/>история)]
   s3art[(S3<br/>архив генераций)]
   ssm[SSM Parameter Store<br/>ключ Gemini, SecureString]
-  gemini[[Gemini API<br/>gemini-3.8-flash]]
+  gemini[[Gemini API<br/>gemini-3.5-flash-lite]]
   cw[CloudWatch<br/>логи, метрики, алармы, дашборд]
   sns[SNS → email]
 
@@ -159,6 +159,7 @@ fields @timestamp, event, status, latencyMs, requestId, detail
 | «Модель не успела ответить» / 503 от шлюза | Gemini дольше 29 с | меньше сценариев; `gemini_thinking_level = "minimal"`; смотреть метрику GeminiLatencyMs |
 | «Лимит запросов к Gemini исчерпан» | квота бесплатного уровня Gemini | подождать минуту; не гонять нагрузочные тесты на реальной модели |
 | «Модель … не найдена» | неверное имя модели | `gemini_model` в terraform.tfvars |
+| Таймаут при любом брифе, с компьютера Gemini отвечает `503 high demand` | модель перегружена у Google | другая модель в `gemini_model` → `terraform apply`; список рабочих моделей можно проверить запросом к `v1beta/models` |
 | `Error acquiring the state lock` | другой apply идёт или прервался | дождаться; если точно никто не работает — `terraform force-unlock <ID>` |
 | `Your account must be verified … CloudFront` | новый аккаунт | `frontend_mode = "s3_website"` или обращение в AWS Support |
 | `destroy` висит на security group / subnet | Lambda ещё держит ENI | ждать до 40 минут, не прерывать |

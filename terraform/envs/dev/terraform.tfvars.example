@@ -4,8 +4,11 @@
 region      = "us-east-1"
 alert_email = "kosseitadiya.05@gmail.com"
 
-gemini_model          = "gemini-3.8-flash"
+gemini_model          = "gemini-3.5-flash-lite"
 gemini_thinking_level = "low"
+
+# Если модель перегружена (503 или таймаут), замените на другую:
+# gemini_model = "gemini-3.1-flash-lite"
 
 # Запасные режимы, если что-то не взлетело перед демо:
 # lambda_in_vpc = false        # Lambda без VPC и без NAT-инстанса

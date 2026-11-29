@@ -5,6 +5,10 @@
 #   AWS_REGION=eu-central-1 ./scripts/put-gemini-key.sh
 set -euo pipefail
 
+# Git Bash на Windows превращает аргументы вида /path в C:/Program Files/Git/path.
+# Имя параметра начинается со слэша, поэтому отключаем эту подмену.
+export MSYS_NO_PATHCONV=1
+
 NAME="${PARAM_NAME:-/fct-adgen/gemini-api-key}"
 REGION="${AWS_REGION:-us-east-1}"
 

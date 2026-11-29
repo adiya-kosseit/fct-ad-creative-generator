@@ -122,7 +122,7 @@ def build_request(system_prompt, user_prompt, thinking_level=None):
 
 
 def generate(system_prompt, user_prompt, timeout_s, model=None, thinking_level=None):
-    model = model or os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+    model = model or os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
     if thinking_level is None:
         thinking_level = os.environ.get("GEMINI_THINKING_LEVEL", "low")
 

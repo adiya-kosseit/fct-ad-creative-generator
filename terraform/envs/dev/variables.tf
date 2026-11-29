@@ -15,9 +15,9 @@ variable "environment" {
 
 # --- Gemini -----------------------------------------------------------------
 variable "gemini_model" {
-  description = "Модель Gemini. Проверена командой запросом к API."
+  description = "Модель Gemini. gemini-3.8-flash в ноябре 2026 была перегружена (503/таймауты), lite-версия отвечает за 2–3 с."
   type        = string
-  default     = "gemini-3.8-flash"
+  default     = "gemini-3.5-flash-lite"
 }
 
 variable "gemini_thinking_level" {
